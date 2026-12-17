@@ -1,0 +1,46 @@
+/* Frosted Firefox for kwin-effects-glass.
+   Tab strip: more see-through. Toolbar: a bit less. Web pages: solid.
+   Install: about:config -> toolkit.legacyUserProfileCustomizations.stylesheets = true
+            about:support -> Profile Folder -> Open Directory -> make a "chrome" folder,
+            put this file in it, restart Firefox.
+   Tweak the two alpha values below (0 = clear, 1 = solid). */
+
+:root {
+  --glass-tabs: rgba(18, 26, 42, 0.35);
+  --glass-toolbar: rgba(18, 26, 42, 0.60);
+  --toolbox-bgcolor: transparent !important;
+  --toolbox-bgcolor-inactive: transparent !important;
+  --lwt-accent-color: transparent !important;
+  --lwt-accent-color-inactive: transparent !important;
+  --toolbar-bgcolor: var(--glass-toolbar) !important;
+}
+
+#main-window,
+#navigator-toolbox,
+#titlebar {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#TabsToolbar {
+  background: var(--glass-tabs) !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+  background: var(--glass-toolbar) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Inactive tabs blend in; the selected tab gets a light frosted pill */
+.tab-background[selected] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+/* Rounded URL bar to match the windows */
+#urlbar-background {
+  border-radius: 10px !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}

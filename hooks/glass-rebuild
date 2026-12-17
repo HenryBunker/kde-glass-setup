@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Run by pacman (as root) after KDE/Qt updates. Rebuilds the Glass effect,
+# Glass app style and Klassy decoration from the sources already in ~/src,
+# compiling as your normal user and installing as root. No git pull here, so an
+# update never pulls in untested upstream changes; run rebuild.sh for that.
+set -uo pipefail
+U=@USER@
+H=$(getent passwd "$U" | cut -d: -f6)
+SRC=$H/src
+LOG=/var/log/glass-rebuild.log
+COMMON="-DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_QT5=OFF -Wno-dev"
+
+build() { # dir
+  local d=$SRC/$1
+  [[ -d $d ]] || { echo "skip $1 (not in $SRC)"; return 0; }
+  echo "== Rebuilding $1"
+  runuser -u "$U" -- bash -c "cd '$d' && rm -rf build && cmake -B build -S . $COMMON >/dev/null && cmake --build build -j$(nproc) >/dev/null" \
+    && cmake --install "$d/build" >/dev/null \
+    && echo "   ok" || { echo "   FAILED: run 'bash rebuild.sh' by hand to see why"; return 1; }
+}
+
+{
+  date
+  build kwin-effects-glass
+  build Glass
+  build klassy
+  echo "Log out and back in to load the new builds."
+} 2>&1 | tee -a "$LOG"
