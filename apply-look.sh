@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Henry's frosted-glass look: ~70% grey frost, medium blur, light refraction,
+# Frosted-glass look: ~50% navy frost, medium blur, light refraction,
 # rounded corners, subtle edge highlight. Edit the numbers and re-run;
 # changes apply live. Slider ranges are in the comments.
 set -euo pipefail
